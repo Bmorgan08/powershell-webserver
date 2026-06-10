@@ -29,57 +29,6 @@
 # You may also need to allow the port through your firewall:
 # netsh advfirewall firewall add rule name="PowerShell Web Server" dir=in action=allow protocol=TCP localport=<port>
 
-# ---------------------------------------------------------------------------------------------------------------------------
-
-# Important Notes:
-# - This script uses the HttpListener class, which requires administrative privileges to bind to ports below 1024.
-# - It requires PowerShell 3.0 or later due to the use of HttpListener.
-# - Ensure the HttpListener service is enabled on your system:
-#     Run `Get-Service -Name HttpListener` to check.
-#     If it is not running, start it with `Start-Service -Name HttpListener`.
-# - The script serves static files and handles basic HTTP methods: GET, POST, PUT, DELETE, OPTIONS, and HEAD.
-# - Basic security checks prevent directory traversal attacks.
-# - Logs basic request and response info to the console.
-# - The 'Site' folder must exist inside the directory pointed to by $RootPath.
-# - The script is designed to be simple and educational; it does NOT include SSL, authentication, or robust error handling.
-# - Not intended for production use without enhancements.
-# - For production, consider IIS, Nginx, or Apache.
-# - You can extend this script to add more MIME types, API endpoints, HTTPS support, etc.
-# - Always validate and sanitize user input if extending functionality.
-# - This script must be run with administrative privileges to bind to the specified port.
-# - Designed to run in a PowerShell environment with necessary permissions.
-# - currently, it does not support HTTPS or advanced features like routing, sessions, or database connections.
-# - currently this script only serves static files from the 'Site' folder.
-# - currently this script can only handle the following HTTP methods: GET, POST, PUT, DELETE, OPTIONS, and HEAD. feel free to add more methods if you wish to do so.
-
-# --------------------------------------------------------------------------------------------------------------------------
-
-# Disclaimer:
-# This script is provided "as is" without warranty of any kind. Use it at your own risk.
-# The author and any contributors are not responsible for any damages or issues arising from use.
-# BY USING THIS SCRIPT, YOU AGREE TO THESE TERMS AND ACCEPT FULL RESPONSIBILITY FOR ANY CONSEQUENCES.
-# if for some reason you do not agree with this disclaimer, please do not use this script.
-# if for some reason you use this script in a production environment, you do so at your own risk.
-# Therefore if this script causes any issues or damages to your system or data, you agree that the author and any contributors are not liable for any damages or losses incurred.
-# Ensure you understand that the script:
-# - Does NOT implement HTTPS or encryption.
-# - Does NOT sanitize POST/PUT/DELETE data beyond simple checks.
-# - Is for local development or educational use ONLY.
-# - Is not intended for production use without further enhancements.
-
-# --------------------------------------------------------------------------------------------------------------------------
-
-# Final Note:
-# This script is a basic example of how to create a web server in PowerShell.
-# This is not a full-fledged web server and should not be used in production environments.
-# Ensure you have the necessary permissions to run this script and bind to the specified port.
-# This script is intended for educational purposes and to demonstrate the capabilities of PowerShell's HttpListener class.
-# By running this script, you acknowledge that you understand its limitations and the risks involved.
-# This script contains many comments throughout it to allow anyone to set it up and run it with ease.
-# Logs are printed to the console for debugging and informational purposes.
-# Avoid running this script where sensitive data is involved, as it does not implement security features like HTTPS or authentication.
-
-#--------------------------------------------------------------------------------------------------------------------------
 
 # Logging Format:
 # The script uses a simple logging format to output messages to the console.
@@ -103,9 +52,7 @@
 #--------------------------------------------------------------------------------------------------------------------------
 
 # Commenting Style:
-# The script uses a consistent commenting style to explain the purpose of each function and section.
-# Comments are used to describe the functionality of each part of the code, making it easier to understand and maintain.
-# Comments should be clear and concise, explaining the purpose of the code without being overly verbose.
+# The script uses a consistent commenting style to explain the purpose of each function and section..
 # The commenting style is as follows:
 # - Use single-line comments for brief explanations of specific lines or sections.
 # - Use multi-line comments for more detailed explanations of functions or complex logic.
@@ -113,9 +60,7 @@
 # - Avoid redundant comments that simply restate what the code does; instead, focus on why it does it.
 # - Use comments to clarify complex logic or decisions made in the code.
 # - Ensure comments are updated if the code changes to maintain accuracy.
-# The commenting stlye may appear to be too much for some, but it is intended to help anyone who may not be familiar with PowerShell or web servers to understand the code.
-# This will help maintain a clean and understandable codebase, especially for those who may not be familiar with PowerShell or web servers.
-# Anyway please stick to this commenting style if you are expanding the code or adding new features that you wish to commit to the repository.
+# The commenting style may appear to be too much for some, but it is intended to help anyone who may not be familiar with PowerShell or web servers to understand the code.
 
 #--------------------------------------------------------------------------------------------------------------------------
 
@@ -215,7 +160,7 @@ function Error {
     
 }
 
-# litterally just a function that takes a message the context which is consistent throughout a status code and content type
+# literally just a function that takes a message, the context, which is consistent throughout a status code and content type
 # and replies to the request with that message.
 
 function Reply {
@@ -435,8 +380,8 @@ function HandlePutRequest {
     # here we handle the PUT request
     # we read the body of the request and process it based on the request path
     # if it is a path that has been defined in the switch statement, we process it accordingly
-    # if it is a path that has not been defined in th switch statement, we return a 400 Bad Request
-    # this is a very dangerous function so ensure that any critical files are not allowed to be updated or deleted
+    # if it is a path that has not been defined in the switch statement, we return a 400 Bad Request
+    # This is a very dangerous function so ensure that any critical files are not allowed to be updated or deleted
 
     $body = $context.Request.InputStream
     $reader = New-Object System.IO.StreamReader $body
@@ -478,8 +423,8 @@ function HandleDeleteRequest {
     # here we handle the DELETE request
     # we process the request based on the request path
     # if it is a path that has been defined in the switch statement, we process it accordingly
-    # if it is a path that has not been defined in th switch statement, we return a 400 Bad Request
-    # this is a very dangerous function so ensure that any critical files are not allowed to be deleted
+    # if it is a path that has not been defined in the switch statement, we return a 400 Bad Request
+    # This is a very dangerous function, so ensure that any critical files are not allowed to be deleted
 
 
     Debug "DELETE request received." $context
@@ -621,7 +566,7 @@ try {
         try {
 
             # here we begin the main loop of the server
-            # we wait for a request to come in and then handles it
+            # we wait for a request to come in and then handle it
 
             $context = $listener.GetContext()
             HTTPParser $context.Request.RawUrl $context
